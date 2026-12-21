@@ -95,7 +95,15 @@ class Snake:
         new_head.y = clamp(new_head.y, 15, WORLD_SIZE - 15)
         self.segments.insert(0, new_head)
 
-        # Keep segments evenly spaced along the snake's path.
+        # Each body segment follows the segment ahead at a fixed distance.
+        for index in range(1, len(self.segments)):
+            previous = self.segments[index - 1]
+            current = self.segments[index]
+            offset = current - previous
+            distance = offset.length()
+            if distance > SEGMENT_GAP:
+                self.segments[index] = previous + offset * (SEGMENT_GAP / distance)
+
         target_count = max(8, self.length)
         while len(self.segments) > target_count:
             self.segments.pop()
