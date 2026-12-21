@@ -281,8 +281,16 @@ while running:
                 if collided:
                     break
             if collided:
-                bot.segments = [random_world_point() for _ in range(max(8, bot.length))]
                 bot.length = max(10, bot.length - 4)
+                bot.angle = random.random() * math.tau
+                spawn = random_world_point()
+                bot.segments = [
+                    pygame.Vector2(
+                        spawn.x - math.cos(bot.angle) * i * SEGMENT_GAP,
+                        spawn.y - math.sin(bot.angle) * i * SEGMENT_GAP
+                    )
+                    for i in range(bot.length)
+                ]
 
         # World border collision.
         if player.head.x <= 16 or player.head.x >= WORLD_SIZE - 16 or player.head.y <= 16 or player.head.y >= WORLD_SIZE - 16:
